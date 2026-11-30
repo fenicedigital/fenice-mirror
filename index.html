@@ -2821,7 +2821,6 @@
             <label for="messaggio"><span lang-it>Messaggio *</span><span lang-en>Message *</span></label>
             <textarea id="messaggio" name="messaggio" required placeholder="Raccontaci del tuo progetto..."></textarea>
           </div>
-          <div class="h-captcha" data-captcha="true" style="margin-bottom:20px"></div>
           <div class="gdpr-row">
             <input type="checkbox" id="gdpr-check" name="gdpr" required>
             <label for="gdpr-check">
@@ -3179,7 +3178,24 @@
     observer.observe(el);
   });
 
-  /* ── Contact form (AJAX → contact.php) ──────────── */
+  /* ── Contact form (AJAX → contatti-invio.php, Fenice Shield) ── Sess.756, 30/11/2026:
+     niente piu' web3forms e hCaptcha. Il token si chiede all'apertura della pagina: il
+     server rifiuta un invio arrivato meno di 3 s dopo (bot) o oltre l'ora (token vecchio). */
+  var shieldTok = null, shieldAt = 0;
+  function shieldFetch() {
+    return fetch('/shield-token.php?scope=fenice-contatti', { credentials: 'same-origin' })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(t) { if (t && t.sig) { shieldTok = t; shieldAt = Date.now(); } return shieldTok; })
+      .catch(function() { return null; });
+  }
+  shieldFetch();
+  function shieldReady() {
+    // Token assente o vicino alla scadenza: se ne chiede uno nuovo e si aspetta il minimo.
+    if (shieldTok && Date.now() - shieldAt < 50 * 60 * 1000) return Promise.resolve(shieldTok);
+    return shieldFetch().then(function(t) {
+      return new Promise(function(res) { setTimeout(function() { res(t); }, 3500); });
+    });
+  }
   document.getElementById('contact-form').addEventListener('submit', function(e) {
     e.preventDefault();
     var nome = document.getElementById('nome').value.trim();
@@ -3199,30 +3215,29 @@
       errEl.style.display = 'block'; return;
     }
 
-    var captchaEl = document.querySelector('textarea[name=h-captcha-response]');
-    if (!captchaEl || !captchaEl.value) {
-      errEl.textContent = currentLang === 'en' ? 'Please complete the captcha.' : 'Completa il captcha prima di inviare.';
-      errEl.style.display = 'block'; return;
-    }
-
     btn.disabled = true;
     btn.style.opacity = '0.7';
 
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: '2a07d67a-38d7-4353-ba15-8ba2e2c2e6d2',
-        subject: '[Fenice Lead] ' + nome,
-        name: nome,
-        email: email,
-        message: msg,
-        'h-captcha-response': captchaEl.value
-      })
+    var hp = document.querySelector('#contact-form input[name=website]');
+    shieldReady().then(function(tok) {
+      return fetch('/contatti-invio.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: nome,
+          email: email,
+          message: msg,
+          consent: gdpr,
+          lang: currentLang === 'en' ? 'en' : 'it',
+          website: hp ? hp.value : '',
+          token: tok || {}
+        })
+      });
     })
-      .then(function(r) { return r.json(); })
+      .then(function(r) { return r.json().catch(function() { return {}; }); })
       .then(function(data) {
-        if (data.success) {
+        if (data.ok) {
           document.getElementById('contact-form').style.display = 'none';
           document.getElementById('form-success').style.display = 'block';
         } else {
@@ -3648,7 +3663,6 @@
   })();
 </script>
 
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script>
 fetch('/hq/agents.json').then(function(r){return r.json();}).then(function(d){
   var n = d.agents.filter(function(a){return a.status==='active';}).length;
