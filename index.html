@@ -7,10 +7,9 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/fenice-favicon-64.png">
   <link rel="apple-touch-icon" sizes="128x128" href="/fenice-favicon-128.png">
 
-  <title class="it">Fenice — Consulenza digitale AI operativa · 14 agenti specializzati</title>
-  <title class="en" style="display:none">Fenice — Operative AI digital consulting · 14 specialized agents</title>
+  <title>Fenice — Consulenza digitale AI operativa</title>
 
-  <meta name="description" content="Fenice è consulenza digitale AI per PMI e professionisti. Contenuti, campagne, lead generation e automazioni eseguiti da 14 agenti specializzati, con supervisione strategica Fenice.">
+  <meta name="description" content="Consulenza digitale AI per PMI e professionisti: contenuti, campagne, lead generation e automazioni eseguiti da 14 agenti, con supervisione Fenice.">
   <meta name="keywords" content="digital agency AI, automazione aziendale, agenti AI, intelligenza artificiale, lead generation, content marketing, email marketing, analytics, Italia">
   <meta name="author" content="Anduel Guri — Fenice">
   <meta name="robots" content="index, follow">
@@ -24,9 +23,14 @@
   <meta property="og:locale" content="it_IT">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:site_name" content="Fenice">
+  <meta property="og:image" content="https://fenice.digital/fenice-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fenice — AI crea. AI esegue. Fenice supervisiona.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fenice.digital/fenice-og.png">
   <meta name="twitter:title" content="Fenice — Consulenza digitale AI operativa · 14 agenti specializzati">
   <meta name="twitter:description" content="Contenuti, campagne, lead generation e automazioni eseguiti da 14 agenti specializzati, con supervisione strategica Fenice.">
 
@@ -74,6 +78,10 @@
   <style>
     /* ─── Reset & Base ─────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ACC-08 (Sess.756): chi chiede meno movimento al sistema non riceve animazioni. */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 
     :root {
       --bg: #faf8f4;
@@ -862,7 +870,7 @@
       display: inline-flex;
     }
     .footer-brand p { font-size: 0.9rem; line-height: 1.65; max-width: 32ch; }
-    .footer-col h4 {
+    .footer-col .footer-title {
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.15em;
@@ -1781,7 +1789,7 @@
         <span class="lt-label" lang-en>Live</span>
       </div>
       <a href="/" class="logo">
-        <img src="fenice-logo.png" alt="Fenice" class="logo-img">
+        <img src="fenice-logo-72.webp" srcset="fenice-logo-36.webp 1x, fenice-logo-72.webp 2x" alt="Fenice" class="logo-img" width="36" height="36">
         <div class="logo-divider"></div>
         <div class="logo-text">
           <span class="logo-name">Fenice</span>
@@ -2843,7 +2851,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="logo">
-          <img src="fenice-logo-white.png" alt="Fenice" class="logo-img">
+          <img src="fenice-logo-white-72.webp" srcset="fenice-logo-white-36.webp 1x, fenice-logo-white-72.webp 2x" alt="Fenice" class="logo-img" width="36" height="36">
           <div class="logo-divider"></div>
           <div class="logo-text">
             <span class="logo-name">Fenice</span>
@@ -2854,7 +2862,7 @@
         <a href="mailto:info@fenice.digital" class="footer-email">info@fenice.digital</a>
       </div>
       <div class="footer-col">
-        <h4><span lang-it>Navigazione</span><span lang-en>Navigation</span></h4>
+        <p class="footer-title"><span lang-it>Navigazione</span><span lang-en>Navigation</span></p>
         <a href="#chi-siamo"><span lang-it>Chi siamo</span><span lang-en>About</span></a>
         <a href="#servizi"><span lang-it>Servizi</span><span lang-en>Services</span></a>
         <a href="/turismo"><span lang-it>Settori</span><span lang-en>Sectors</span></a>
@@ -2865,7 +2873,7 @@
         <a href="#clienti"><span lang-it>Clienti</span><span lang-en>Clients</span></a>
       </div>
       <div class="footer-col">
-        <h4>Fenice</h4>
+        <p class="footer-title">Fenice</p>
         <a href="/privacy">Privacy & Cookie Policy</a>
         <a href="/faq">F.A.Q.</a>
         <a href="#contatti"><span lang-it>Contatti</span><span lang-en>Contact</span></a>
@@ -2896,8 +2904,8 @@
     });
     localStorage.setItem('fenice-lang', lang);
     document.title = lang === 'en'
-      ? 'Fenice — Operative AI digital consulting · 14 specialized agents'
-      : 'Fenice — Consulenza digitale AI operativa · 14 agenti specializzati';
+      ? 'Fenice — Operative AI digital consulting'
+      : 'Fenice — Consulenza digitale AI operativa';
     var ta = document.getElementById('messaggio');
     if (ta) ta.placeholder = lang === 'en' ? 'Tell us about your project...' : 'Raccontaci del tuo progetto...';
     var nome = document.getElementById('nome');
