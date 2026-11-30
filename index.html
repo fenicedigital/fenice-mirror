@@ -1733,7 +1733,6 @@
   .live-toggle:hover .lt-track { border-color: rgba(34,197,94,0.3); }
 
   </style>
-<script src="/hq/auth.js"></script>
 </head>
 <body>
 
@@ -3663,12 +3662,6 @@
   })();
 </script>
 
-<script>
-fetch('/hq/agents.json').then(function(r){return r.json();}).then(function(d){
-  var n = d.agents.filter(function(a){return a.status==='active';}).length;
-  document.querySelectorAll('.agent-count').forEach(function(el){el.textContent=n;});
-}).catch(function(){});
-</script>
 
 <!-- ─── Terminal Strip JS ─────────────────────────────── -->
 <script>
