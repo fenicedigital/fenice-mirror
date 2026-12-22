@@ -893,8 +893,10 @@
 
     /* Header (Sess.796): le voci non vanno mai a capo; sotto i 1024 px la barra non ci sta e si usa il menu a scomparsa. */
     nav a, .nav-dd-trigger, .header-cta { white-space: nowrap; }
-    @media (min-width: 1024px) { .nav-links > a, .nav-dd-trigger { padding: 8px 10px; } }
-    @media (min-width: 1024px) and (max-width: 1180px) { nav > a.header-cta { display: none; } }
+    /* Sess.805 (22/12): le voci stanno su UNA riga. Senza flex il contenitore era un blocco e «Login» andava a capo sotto «Servizi» quando lo spazio non bastava. */
+    @media (min-width: 1024px) { .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; } .nav-links > a, .nav-dd-trigger { padding: 8px 10px; } }
+    @media (min-width: 1024px) and (max-width: 1240px) { nav > a.header-cta { display: none; } .nav-links > a, .nav-dd-trigger { padding: 8px 7px; } }
+    @media (min-width: 1024px) { header nav { margin-left: 16px; } }
     @media (max-width: 1023px) {
       /* Header: hide desktop nav elements */
       nav > .lang-toggle { display: none; }
