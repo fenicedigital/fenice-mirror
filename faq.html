@@ -118,6 +118,11 @@
       transition: color 0.2s, background 0.2s;
     }
     nav a:hover { color: var(--navy); background: rgba(12,74,110,0.06); }
+    nav a, .header-inner .btn { white-space: nowrap; }
+    @media (min-width: 769px) { .nav-links { display: flex; align-items: center; } header nav { margin-left: 16px; } }
+    @media (min-width: 769px) and (max-width: 1100px) { .nav-links > a { padding: 8px 7px; font-size: 0.85rem; } }
+    @media (min-width: 769px) and (max-width: 960px) { .nav-links > a[href$="#contatti"] { display: none; } header nav > .btn { padding: 10px 14px; } }
+    @media (min-width: 769px) and (max-width: 880px) { .nav-links > a[href$="#processo"] { display: none; } }
 
     .btn {
       display: inline-flex;
@@ -595,6 +600,17 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div lang-it style="margin:48px 0"><!-- pagine-risposta-aeo -->
+      <h2 style="font-size:1.5rem">Risposte più lunghe, per chi lavora nel turismo</h2>
+      <ul style="list-style:none;padding:0;margin:18px 0 0;line-height:1.5">
+      <li style="margin:12px 0"><a style="text-decoration:underline" href="/rispondere-ai-viaggiatori-di-notte">Come rispondo ai viaggiatori che scrivono di notte e in altre lingue?</a></li>
+      <li style="margin:12px 0"><a style="text-decoration:underline" href="/sito-tour-operator-che-vende">Cosa deve avere il sito di un tour operator per vendere anche quando non ci sei?</a></li>
+      <li style="margin:12px 0"><a style="text-decoration:underline" href="/chiedere-recensioni-dopo-un-tour">Come chiedo le recensioni dopo un tour senza violare le regole delle piattaforme?</a></li>
+      <li style="margin:12px 0"><a style="text-decoration:underline" href="/automatizzare-back-office-agenzia-viaggi">Quali lavori di back office di un&#x27;agenzia viaggi si possono automatizzare?</a></li>
+      <li style="margin:12px 0"><a style="text-decoration:underline" href="/comparire-nelle-risposte-ai-turismo">Come fa un&#x27;attività turistica a comparire nelle risposte di Google e degli assistenti AI?</a></li>
+      </ul>
     </div>
 
     <div class="faq-cta">
