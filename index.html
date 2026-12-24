@@ -1270,8 +1270,10 @@
   .pz-details[open] > summary { margin-bottom: 28px; }
   .pz-details > summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 </style>
+<link rel="stylesheet" href="/css/accessibilita.css?v=11bd10ada500">
 </head>
 <body>
+<a href="#contenuto" class="salta-contenuto"><span lang-it>Vai al contenuto</span><span lang-en>Skip to content</span></a>
 
 <!-- ─── Back to Top Button ───────────────────────────── -->
 <button id="back-to-top" onclick="scrollToTop()" aria-label="Torna in cima">
@@ -1288,11 +1290,11 @@
 <header id="site-header">
   <div class="container header-inner">
     <div class="logo-group">
-      <div class="live-toggle" id="live-toggle" onclick="feniceToggleLive()" title="Live Dashboard — fenice.digital/live" aria-label="Toggle Live Dashboard">
-        <div class="lt-track"><div class="lt-circle"></div></div>
+      <a href="/live" class="live-toggle" id="live-toggle" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey)return true;feniceToggleLive();return false" aria-label="Live Dashboard">
+        <span class="lt-track" aria-hidden="true" style="display:block"><span class="lt-circle" style="display:block"></span></span>
         <span class="lt-label" lang-it>Live</span>
         <span class="lt-label" lang-en>Live</span>
-      </div>
+      </a>
       <a href="/" class="logo">
         <img src="fenice-logo-72.webp" srcset="fenice-logo-36.webp 1x, fenice-logo-72.webp 2x" alt="Fenice.Digital" class="logo-img" width="36" height="36">
         <div class="logo-divider"></div>
@@ -1316,7 +1318,7 @@
         <a href="#pacchetti"><span lang-it>Pacchetti</span><span lang-en>Packages</span></a>
         <a href="#prezzi"><span lang-it>Prezzi</span><span lang-en>Pricing</span></a>
         <a href="#team">Team</a>
-        <a href="#clienti">Clienti</a>
+        <a href="#clienti"><span lang-it>Clienti</span><span lang-en>Clients</span></a>
         <a href="#contatti"><span lang-it>Contatti</span><span lang-en>Contact</span></a>
         <a href="#processo" class="mobile-only-link"><span lang-it>Come lavoriamo</span><span lang-en>How we work</span></a>
         <a href="/login" id="nav-auth-link" class="nav-auth">Login</a>
@@ -1345,6 +1347,8 @@
     </nav>
   </div>
 </header>
+
+<main id="contenuto" tabindex="-1">
 
 <!-- ─── Hero ─────────────────────────────────────────── -->
 <section id="hero">
@@ -1864,9 +1868,9 @@
             <span lang-it>Invia messaggio</span><span lang-en>Send message</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
           </button>
-          <div class="form-error" id="form-error"></div>
+          <div class="form-error" id="form-error" role="alert"></div>
         </form>
-        <div class="form-success" id="form-success">
+        <div class="form-success" id="form-success" role="status">
           <p style="font-size:2rem;margin-bottom:12px">✓</p>
           <span lang-it>Messaggio ricevuto! Ti risponderemo entro 24 ore.</span>
           <span lang-en>Message received! We'll reply within 24 hours.</span>
@@ -1875,6 +1879,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ─── Footer ────────────────────────────────────────── -->
 <footer>
@@ -2708,6 +2714,7 @@ document.addEventListener('DOMContentLoaded', function() {
 (function(){var d=document.getElementById('pz-details');if(!d)return;function o(){if(location.hash==='#prezzi')d.open=true;}o();window.addEventListener('hashchange',o);})();
 </script>
 <script src="/js/sectors-dropdown.js?v=3b9866437b3f"></script>
+<script src="/js/accessibilita.js?v=94f9d6c1d729"></script>
 
 </body>
 </html>
