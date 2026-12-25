@@ -859,10 +859,13 @@
     document.querySelectorAll('.lang-label').forEach(function(el) {
       el.textContent = lang === 'it' ? 'EN' : 'IT';
     });
-    localStorage.setItem('fenice-lang', lang);
     document.title = lang === 'en' ? 'F.A.Q. — Fenice.Digital' : 'F.A.Q. — Fenice.Digital';
   }
-  function toggleLang() { applyLang(currentLang === 'it' ? 'en' : 'it'); }
+  function toggleLang() {
+    var next = currentLang === 'it' ? 'en' : 'it';
+    localStorage.setItem('fenice-lang', next); // si salva solo la scelta fatta col clic
+    applyLang(next);
+  }
   applyLang(currentLang);
 
   /* ── Header scroll ───────────────────────────────── */

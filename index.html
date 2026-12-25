@@ -656,6 +656,7 @@
       letter-spacing: 0.08em;
     }
     .form-group input,
+    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 14px 18px;
@@ -669,11 +670,19 @@
       outline: none;
     }
     .form-group input:focus,
+    .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(12,74,110,0.1);
     }
     .form-group textarea { resize: vertical; min-height: 140px; }
+    .form-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 44px;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c4a6e' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
+      cursor: pointer;
+    }
 
     .form-group input::placeholder,
     .form-group textarea::placeholder {
@@ -1857,6 +1866,18 @@
             <label for="messaggio"><span lang-it>Messaggio *</span><span lang-en>Message *</span></label>
             <textarea id="messaggio" name="messaggio" required placeholder="Raccontaci del tuo progetto..."></textarea>
           </div>
+          <div class="form-group">
+            <label for="provenienza"><span lang-it>Come ci hai conosciuto? (facoltativo)</span><span lang-en>How did you hear about us? (optional)</span></label>
+            <select id="provenienza" name="provenienza">
+              <option value="" data-it="Scegli, se vuoi" data-en="Choose, if you wish">Scegli, se vuoi</option>
+              <option value="google" data-it="Google" data-en="Google">Google</option>
+              <option value="linkedin" data-it="LinkedIn" data-en="LinkedIn">LinkedIn</option>
+              <option value="instagram_facebook" data-it="Instagram o Facebook" data-en="Instagram or Facebook">Instagram o Facebook</option>
+              <option value="assistente_ai" data-it="Assistente AI" data-en="AI assistant">Assistente AI</option>
+              <option value="passaparola" data-it="Passaparola" data-en="Word of mouth">Passaparola</option>
+              <option value="altro" data-it="Altro" data-en="Other">Altro</option>
+            </select>
+          </div>
           <div class="gdpr-row">
             <input type="checkbox" id="gdpr-check" name="gdpr" required>
             <label for="gdpr-check">
@@ -1941,7 +1962,6 @@
     document.querySelectorAll('.lang-label').forEach(function(el) {
       el.textContent = lang === 'it' ? 'EN' : 'IT';
     });
-    localStorage.setItem('fenice-lang', lang);
     document.title = lang === 'en'
       ? 'Fenice.Digital — Operative AI digital consulting'
       : 'Fenice.Digital — Consulenza digitale AI operativa';
@@ -1951,6 +1971,9 @@
     if (nome) nome.placeholder = 'Nome Cognome';
     var emailF = document.getElementById('email');
     if (emailF) emailF.placeholder = 'hello@youremail.com';
+    document.querySelectorAll('#provenienza option').forEach(function(o) {
+      o.textContent = o.getAttribute(lang === 'en' ? 'data-en' : 'data-it');
+    });
   }
 
   function toggleLang() {
@@ -2268,6 +2291,7 @@
           name: nome,
           email: email,
           message: msg,
+          provenienza: document.getElementById('provenienza').value,
           consent: gdpr,
           lang: currentLang === 'en' ? 'en' : 'it',
           website: hp ? hp.value : '',
