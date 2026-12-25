@@ -1,0 +1,42 @@
+/* Accessibilita' del sito pubblico — Sess.805, 24/12/2026. UNA sola fonte: la caricano home, faq,
+   privacy, termini e (dal partial dell'intestazione) tutte le pagine dei settori. Va con js/accessibilita.js. */
+.salta-contenuto { position:absolute; left:16px; top:-100px; z-index:10000; background:#fff; color:#0c4a6e; padding:12px 20px; border-radius:4px; font-size:1rem; font-weight:600; text-decoration:none; }
+.salta-contenuto:focus { top:12px; }
+#contenuto:focus { outline:none; }
+main#contenuto { display:block; }
+
+/* Doppio bordo, bianco dentro e blu fuori: si vede sia sul crema sia sul blu del piede. */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
+  outline:2px solid #0c4a6e !important; outline-offset:2px !important; box-shadow:0 0 0 2px #fff !important;
+}
+footer a:focus-visible { outline-color:#fff !important; box-shadow:none !important; }
+
+a.live-toggle, a.live-toggle:hover { text-decoration:none; }
+a.live-toggle { min-height:24px; }  /* bersaglio minimo 24x24 (ACC-04): era alto 20 */
+.footer-col .footer-title { font-size:0.8rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.65); margin-bottom:20px; line-height:inherit; }
+
+/* Menu chiuso = fuori anche dalla tastiera e dai lettori di schermo (prima era solo alto zero). */
+@media (max-width:768px) {
+  nav .nav-links { transition:max-height 0.38s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s, visibility 0s 0s !important; }
+  nav .nav-links:not(.open) { visibility:hidden; transition:max-height 0.38s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s, visibility 0s 0.38s !important; }
+}
+@media (max-width:1023px) {
+  nav .nav-links:has(.nav-dropdown) { transition:max-height 0.38s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s, visibility 0s 0s !important; }
+  nav .nav-links:has(.nav-dropdown):not(.open) { visibility:hidden; transition:max-height 0.38s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s, visibility 0s 0.38s !important; }
+  .nav-dropdown:not(.open) .nav-dd-menu, nav .nav-links:not(.open) .nav-dd-menu { max-height:0; overflow:hidden; visibility:hidden; }
+}
+.faq-answer { visibility:hidden; transition:max-height 0.35s ease, visibility 0s 0.35s; }
+.faq-answer.open { visibility:visible; transition:max-height 0.35s ease, visibility 0s 0s; }
+#gdpr-check { width:24px; height:24px; flex-shrink:0; }
+
+/* Voci di «Settori»: sulla home non avevano stile (uscivano in fila, senza spazi). Uguali ovunque. */
+.nav-dd-menu .dd-item { display:block; padding:10px 14px; border-radius:var(--radius); font-size:0.9rem; color:var(--text); text-decoration:none; }
+.nav-dd-menu a.dd-item:hover { background:var(--bg-alt); color:var(--navy); }
+.nav-dd-menu a.dd-item.active { color:var(--navy); font-weight:600; }
+.nav-dd-menu .dd-soon { color:var(--text-muted); cursor:default; }
+.nav-dd-menu .dd-soon em { font-style:normal; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-text); margin-left:6px; }
+@media (max-width:1023px) {
+  .nav-dd-menu .dd-item { padding:14px 38px; border-bottom:1px solid var(--border); border-radius:0; }
+  /* Menu da telefono a tutta larghezza anche sulle pagine dei settori (erano voci centrate e spezzate). */
+  nav .nav-links:has(.nav-dropdown) { align-items:stretch; }
+}

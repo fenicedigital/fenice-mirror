@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="fenice-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="fenice-favicon-64.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="fenice-favicon-128.png">
+  <title>Termini di servizio — Fenice.Digital</title>
+  <meta name="description" content="Termini di servizio dell'app Fenice Digital per la pubblicazione dei contenuti dei clienti su YouTube e TikTok.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://fenice.digital/termini">
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf8f4;
+      --bg-alt: #f2efe9;
+      --navy: #0c4a6e;
+      --navy-light: #1e6a8e;
+      --navy-dark: #083555;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --border: #e0dbd3;
+      --gold: #b8956a;
+      --gold-text: #7a5c34;
+      --white: #ffffff;
+      --font-serif: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --radius: 4px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(12,74,110,0.08);
+      --shadow: 0 4px 20px rgba(12,74,110,0.10);
+      --max-w: 1200px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 18px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: normal; line-height: 1.2; }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { color: var(--navy-light); }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── Header ───────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    header.scrolled { box-shadow: var(--shadow); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    /* ─── Logo V.B. ────────────────────────────────── */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-img { width: 36px; height: 36px; display: block; flex-shrink: 0; }
+    .logo-divider { width: 1px; height: 26px; background: var(--border); flex-shrink: 0; }
+    .logo-text { display: flex; flex-direction: column; gap: 3px; }
+    .logo-name {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: normal;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .logo-sub {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      line-height: 1;
+    }
+    .footer-brand .logo .logo-name { color: var(--white); }
+    .footer-brand .logo .logo-divider { background: rgba(255,255,255,0.2); }
+
+    /* ─── Nav ──────────────────────────────────────── */
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover { color: var(--navy); background: rgba(12,74,110,0.06); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-light); color: var(--white); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .lang-toggle:hover { border-color: var(--navy); color: var(--navy); }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .mobile-extras { display: none; }
+
+    /* ─── Page content ─────────────────────────────── */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 24px 96px;
+    }
+
+    .page-header {
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+    }
+    .page-header .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      display: block;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--navy); margin-bottom: 12px; }
+    .update-date { font-size: 0.85rem; color: var(--text-muted); }
+
+    h2 { font-size: 1.4rem; color: var(--navy); margin: 40px 0 12px; }
+    h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 24px 0 8px; font-family: var(--font-sans); }
+    p { margin-bottom: 14px; font-size: 0.95rem; color: var(--text); max-width: none; }
+    ul { margin: 8px 0 16px 20px; }
+    li { font-size: 0.95rem; margin-bottom: 6px; }
+
+    .highlight-box {
+      background: var(--bg-alt);
+      border-left: 3px solid var(--navy);
+      padding: 20px 24px;
+      border-radius: 0 4px 4px 0;
+      margin: 24px 0;
+      font-size: 0.9rem;
+    }
+
+    /* ─── Footer ────────────────────────────────────── */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.75);
+      padding: 56px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.65; max-width: 32ch; margin-top: 16px; color: rgba(255,255,255,0.75); }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 20px;
+    }
+    .footer-social a { width: 32px; height: 32px; align-items: center; justify-content: center; }
+    .footer-brand .logo-sub { color: var(--gold); }
+    .footer-col a {
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-brand .footer-email {
+      display: inline-block;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-brand .footer-email:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.5); }
+
+    /* ─── Lang helpers ─────────────────────────────── */
+    [lang-it], .it-only { display: block; }
+    [lang-en], .en-only { display: none; }
+    body.lang-en [lang-it], body.lang-en .it-only { display: none; }
+    body.lang-en [lang-en], body.lang-en .en-only { display: block; }
+    body.lang-en span[lang-it] { display: none; }
+    body.lang-en span[lang-en] { display: inline; }
+    span[lang-en] { display: none; }
+    span[lang-it] { display: inline; }
+
+    /* ─── Responsive ────────────────────────────────── */
+    @media (max-width: 768px) {
+      html { font-size: 16px; }
+      nav > .lang-toggle { display: none; }
+      .header-cta { display: none !important; }
+      .hamburger { display: flex !important; align-items: center; justify-content: center; }
+      nav .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 72px; left: 0; right: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s;
+        background: var(--bg);
+        z-index: 200;
+        border-top: 0px solid var(--border);
+      }
+      nav .nav-links.open {
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 12px 48px rgba(12,74,110,0.2);
+        border-top-width: 2px;
+      }
+      nav .nav-links > a {
+        display: flex;
+        align-items: center;
+        font-size: 1.05rem;
+        font-weight: 500;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+      }
+      .mobile-extras {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-alt);
+      }
+      .mobile-extras .lang-toggle { display: inline-flex !important; align-self: flex-start; }
+      .mobile-extras .btn-primary { display: flex !important; width: 100%; justify-content: center; padding: 15px 22px; font-size: 1rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      main { padding: 100px 16px 72px; }
+    }
+  </style>
+<link rel="stylesheet" href="css/accessibilita.css?v=04f5297158df">
+</head>
+<body>
+<a href="#contenuto" class="salta-contenuto"><span lang-it>Vai al contenuto</span><span lang-en>Skip to content</span></a>
+
+<!-- ─── Header ───────────────────────────────────────── -->
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="fenice-logo.png" alt="Fenice.Digital" class="logo-img">
+      <div class="logo-divider"></div>
+      <div class="logo-text">
+        <span class="logo-name">Fenice.Digital</span>
+        <span class="logo-sub">Digital Agency</span>
+      </div>
+    </a>
+    <nav>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#servizi"><span lang-it>Servizi</span><span lang-en>Services</span></a>
+        <a href="index.html#pacchetti"><span lang-it>Pacchetti</span><span lang-en>Packages</span></a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#processo"><span lang-it>Come lavoriamo</span><span lang-en>How we work</span></a>
+        <a href="index.html#clienti"><span lang-it>Clienti</span><span lang-en>Clients</span></a>
+        <a href="index.html#contatti"><span lang-it>Contatti</span><span lang-en>Contact</span></a>
+        <div class="mobile-extras">
+          <button class="lang-toggle" onclick="toggleLang()" aria-label="Cambia lingua">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="lang-label">EN</span>
+          </button>
+          <a href="index.html#contatti" class="btn btn-primary" onclick="closeMenu()">
+            <span lang-it>Parla con noi</span><span lang-en>Let's talk</span>
+          </a>
+        </div>
+      </div>
+      <button class="lang-toggle" id="lang-btn" onclick="toggleLang()" aria-label="Cambia lingua">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="lang-label">EN</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="hamburger-icon-bars"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="hamburger-icon-x" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <a href="index.html#contatti" class="btn btn-primary header-cta" style="margin-left:8px">
+        <span lang-it>Parla con noi</span><span lang-en>Let's talk</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── Content ──────────────────────────────────────── -->
+<main id="contenuto" tabindex="-1">
+  <div class="page-header">
+    <span class="eyebrow"><span lang-it>Informativa legale</span><span lang-en>Legal notice</span></span>
+    <h1><span lang-it>Termini di servizio</span><span lang-en>Terms of Service</span></h1>
+    <p class="update-date"><span lang-it>Ultimo aggiornamento:</span><span lang-en>Last updated:</span> 21/12/2026</p>
+  </div>
+
+  <!-- ─── ITALIANO ─────────────────────────────── -->
+  <div lang-it>
+    <div class="highlight-box">
+      Questi termini regolano l'uso dell'app <strong>Fenice Digital</strong>. Fenice.Digital è un marchio di <strong>Trip In Art S.R.L.</strong>.
+    </div>
+
+    <h2>1. Chi fornisce il servizio</h2>
+    <p><strong>Trip In Art Società a responsabilità limitata</strong> — marchio Fenice.Digital<br>
+    Sede legale: Via Enrico Accinni 63, Roma · P.IVA 14868831000<br>
+    Email: <a href="mailto:info@fenice.digital">info@fenice.digital</a> · Sito: <a href="https://fenice.digital">fenice.digital</a></p>
+
+    <h2>2. Il servizio</h2>
+    <p>L'app Fenice Digital è lo strumento con cui Fenice.Digital, per i clienti che hanno un contratto attivo, pubblica i loro contenuti video sui loro account YouTube e TikTok. Su TikTok i video vengono solo <strong>caricati in bozza</strong>: la pubblicazione la conferma il titolare dell'account dall'app TikTok.</p>
+
+    <h2>3. Chi può usarlo</h2>
+    <p>Solo i clienti di Fenice.Digital con un contratto attivo, tramite una persona autorizzata a gestire l'account collegato.</p>
+
+    <h2>4. Autorizzazione e revoca</h2>
+    <p>Il cliente collega il proprio account con il consenso ufficiale di Google o di TikTok, e può revocarlo in qualsiasi momento: dalle <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">impostazioni di sicurezza del proprio account Google</a>, dalle impostazioni di TikTok, oppure scrivendo a <a href="mailto:info@fenice.digital">info@fenice.digital</a>. Con la revoca l'app smette subito di pubblicare.</p>
+
+    <h2>5. Contenuti</h2>
+    <p>I contenuti restano del cliente. Fenice.Digital li pubblica solo nei modi concordati nel contratto. Il cliente garantisce di avere i diritti su immagini, musica e testi che fornisce.</p>
+
+    <h2>6. Regole delle piattaforme</h2>
+    <p>Chi usa il servizio accetta anche i <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termini di servizio di YouTube</a> e i <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener">Termini di servizio di TikTok</a>, con le rispettive linee guida della community. Fenice.Digital non è affiliata a Google né a TikTok.</p>
+
+    <h2>7. Dati</h2>
+    <p>I dati trattati sono descritti nella <a href="privacy">Privacy Policy</a>. L'uso dei dati ricevuti dalle API di YouTube rispetta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy di Google</a>.</p>
+
+    <h2>8. Responsabilità</h2>
+    <p>Fenice.Digital risponde del servizio nei limiti previsti dal contratto con il cliente. Non risponde di interruzioni, rifiuti o modifiche decisi da YouTube o da TikTok.</p>
+
+    <h2>9. Modifiche</h2>
+    <p>Questi termini possono cambiare. La versione in vigore è sempre su questa pagina, con la data dell'ultimo aggiornamento.</p>
+
+    <h2>10. Legge applicabile e contatti</h2>
+    <p>Si applica la legge italiana. Per qualsiasi richiesta: <a href="mailto:info@fenice.digital">info@fenice.digital</a>.</p>
+  </div>
+
+  <!-- ─── ENGLISH ──────────────────────────────── -->
+  <div lang-en>
+    <div class="highlight-box">
+      These terms govern the use of the <strong>Fenice Digital</strong> app. Fenice.Digital is a brand of <strong>Trip In Art S.R.L.</strong>.
+    </div>
+
+    <h2>1. Service provider</h2>
+    <p><strong>Trip In Art Società a responsabilità limitata</strong> — Fenice.Digital brand<br>
+    Registered office: Via Enrico Accinni 63, Rome, Italy · VAT IT14868831000<br>
+    Email: <a href="mailto:info@fenice.digital">info@fenice.digital</a> · Website: <a href="https://fenice.digital">fenice.digital</a></p>
+
+    <h2>2. The service</h2>
+    <p>The Fenice Digital app is the tool Fenice.Digital uses, for clients with an active contract, to publish their video content to their own YouTube and TikTok accounts. On TikTok, videos are only <strong>uploaded as drafts</strong>: publishing is confirmed by the account owner in the TikTok app.</p>
+
+    <h2>3. Who may use it</h2>
+    <p>Only Fenice.Digital clients with an active contract, through a person authorised to manage the connected account.</p>
+
+    <h2>4. Authorisation and revocation</h2>
+    <p>The client connects their account through the official Google or TikTok consent screen and may revoke access at any time: from their <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account security settings</a>, from TikTok settings, or by writing to <a href="mailto:info@fenice.digital">info@fenice.digital</a>. Once access is revoked, the app stops publishing immediately.</p>
+
+    <h2>5. Content</h2>
+    <p>Content remains the client's property. Fenice.Digital publishes it only as agreed in the contract. The client warrants that they hold the rights to the images, music and text they provide.</p>
+
+    <h2>6. Platform rules</h2>
+    <p>By using the service you also agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener">TikTok Terms of Service</a>, including their community guidelines. Fenice.Digital is not affiliated with Google or TikTok.</p>
+
+    <h2>7. Data</h2>
+    <p>The data processed is described in the <a href="privacy">Privacy Policy</a>. Use of data received from YouTube API Services complies with the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+    <h2>8. Liability</h2>
+    <p>Fenice.Digital is liable for the service within the limits set by the contract with the client. Fenice.Digital is not liable for interruptions, rejections or changes decided by YouTube or TikTok.</p>
+
+    <h2>9. Changes</h2>
+    <p>These terms may change. The version in force is always on this page, with the date of the last update.</p>
+
+    <h2>10. Governing law and contact</h2>
+    <p>Italian law applies. For any request: <a href="mailto:info@fenice.digital">info@fenice.digital</a>.</p>
+  </div>
+</main>
+
+<!-- ─── Footer ────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="fenice-logo-white.png" alt="Fenice.Digital" class="logo-img">
+          <div class="logo-divider"></div>
+          <div class="logo-text">
+            <span class="logo-name">Fenice.Digital</span>
+            <span class="logo-sub">Digital Agency</span>
+          </div>
+        </a>
+        <p><span lang-it>Una digital agency AI che costruisce e gestisce agenti intelligenti per aziende che vogliono crescere.</span><span lang-en>An AI digital agency that builds and manages intelligent agents for companies that want to grow.</span></p>
+        <a href="mailto:info@fenice.digital" class="footer-email">info@fenice.digital</a>
+        <!-- Sess.756 (17/12/2026) GEO-12: profili ufficiali = sameAs dello schema. GBP di Fenice da aggiungere PER PRIMO quando verificata. -->
+        <div class="footer-social" style="margin-top:14px;display:flex;align-items:center"><a href="https://www.facebook.com/1140005209201675" target="_blank" rel="noopener me" aria-label="Fenice.Digital su Facebook" title="Facebook" style="display:inline-flex;color:rgba(255,255,255,0.65);margin-right:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.instagram.com/fenice_digital/" target="_blank" rel="noopener me" aria-label="Fenice.Digital su Instagram" title="Instagram" style="display:inline-flex;color:rgba(255,255,255,0.65);margin-right:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.linkedin.com/company/fenicedigital/" target="_blank" rel="noopener me" aria-label="Fenice.Digital su LinkedIn" title="LinkedIn" style="display:inline-flex;color:rgba(255,255,255,0.65);margin-right:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@FeniceDigital" target="_blank" rel="noopener me" aria-label="Fenice.Digital su YouTube" title="YouTube" style="display:inline-flex;color:rgba(255,255,255,0.65);margin-right:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.tiktok.com/@fenicedigital" target="_blank" rel="noopener me" aria-label="Fenice.Digital su TikTok" title="TikTok" style="display:inline-flex;color:rgba(255,255,255,0.65);margin-right:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title"><span lang-it>Navigazione</span><span lang-en>Navigation</span></p>
+        <a href="index.html#chi-siamo"><span lang-it>Chi siamo</span><span lang-en>About</span></a>
+        <a href="index.html#servizi"><span lang-it>Servizi</span><span lang-en>Services</span></a>
+        <a href="index.html#pacchetti"><span lang-it>Pacchetti</span><span lang-en>Packages</span></a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#processo"><span lang-it>Come lavoriamo</span><span lang-en>How we work</span></a>
+        <a href="index.html#clienti"><span lang-it>Clienti</span><span lang-en>Clients</span></a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Fenice.Digital</p>
+        <a href="privacy">Privacy & Cookie Policy</a>
+        <a href="termini"><span lang-it>Termini di servizio</span><span lang-en>Terms of Service</span></a>
+        <a href="faq">F.A.Q.</a>
+        <a href="index.html#contatti"><span lang-it>Contatti</span><span lang-en>Contact</span></a>
+        <a href="https://fenice.digital/hq/login">HQ — Login</a>
+      </div>
+    </div>
+    <div class="footer-bottom" style="gap:24px;padding-right:80px">
+      <span>© 2026 Fenice.Digital — All rights reserved.<br>Fenice.Digital è un marchio di Trip In Art Società a responsabilità limitata · Sede legale Via Enrico Accinni 63, Roma · Registro Imprese di Roma, REA RM-1551841 · P.IVA 14868831000 · Capitale sociale € 10.000 i.v.</span>
+      <span style="color:rgba(255,255,255,0.6);white-space:nowrap">Built with ❤️ by Fenice.Digital</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Scripts ───────────────────────────────────────── -->
+<script>
+  var currentLang = localStorage.getItem('fenice-lang') || 'it';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.body.classList.toggle('lang-en', lang === 'en');
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-label').forEach(function(el) {
+      el.textContent = lang === 'it' ? 'EN' : 'IT';
+    });
+    localStorage.setItem('fenice-lang', lang);
+    document.title = lang === 'en'
+      ? 'Terms of Service — Fenice.Digital'
+      : 'Termini di servizio — Fenice.Digital';
+  }
+  function toggleLang() { applyLang(currentLang === 'it' ? 'en' : 'it'); }
+  applyLang(currentLang);
+
+  /* ── Header scroll ───────────────────────────────── */
+  var hdr = document.getElementById('site-header');
+  window.addEventListener('scroll', function() {
+    hdr.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ── Mobile menu ─────────────────────────────────── */
+  function setMenuIcon(open) {
+    document.getElementById('hamburger-icon-bars').style.display = open ? 'none' : 'block';
+    document.getElementById('hamburger-icon-x').style.display = open ? 'block' : 'none';
+  }
+  var menuScrollStart = 0;
+  function toggleMenu() {
+    var links = document.getElementById('nav-links');
+    var isOpen = links.classList.toggle('open');
+    setMenuIcon(isOpen);
+    if (isOpen) { menuScrollStart = window.scrollY; }
+  }
+  function closeMenu() {
+    document.getElementById('nav-links').classList.remove('open');
+    setMenuIcon(false);
+  }
+  window.addEventListener('scroll', function() {
+    var links = document.getElementById('nav-links');
+    if (links && links.classList.contains('open')) {
+      var menuH = links.scrollHeight || 280;
+      if (Math.abs(window.scrollY - menuScrollStart) > Math.max(menuH * 0.5, 80)) { closeMenu(); }
+    }
+  }, { passive: true });
+  document.querySelectorAll('#nav-links > a').forEach(function(a) {
+    a.addEventListener('click', closeMenu);
+  });
+</script>
+<script src="js/accessibilita.js?v=95aa2e69cc04"></script>
+</body>
+</html>

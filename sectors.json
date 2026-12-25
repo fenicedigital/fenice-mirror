@@ -1,0 +1,26 @@
+{
+  "updated_at": "2026-06-24",
+  "sectors": [
+    {
+      "slug": "turismo",
+      "name_it": "Turismo",
+      "name_en": "Tourism",
+      "status": "live",
+      "url": "https://fenice.digital/turismo"
+    },
+    {
+      "slug": "tech",
+      "name_it": "Tech & Consumer",
+      "name_en": "Tech & Consumer",
+      "status": "coming",
+      "url": "https://fenice.digital/tech"
+    },
+    {
+      "slug": "dental",
+      "name_it": "Dental",
+      "name_en": "Dental",
+      "status": "coming",
+      "url": "https://fenice.digital/dental"
+    }
+  ]
+}
