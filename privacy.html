@@ -527,7 +527,8 @@
 
 <!-- ─── Scripts ───────────────────────────────────────── -->
 <script>
-  var currentLang = localStorage.getItem('fenice-lang') || 'it';
+  var _urlLang = new URLSearchParams(window.location.search).get('lang');
+  var currentLang = (_urlLang === 'it' || _urlLang === 'en') ? _urlLang : (localStorage.getItem('fenice-lang') || 'it');
 
   function applyLang(lang) {
     currentLang = lang;
@@ -543,6 +544,8 @@
   function toggleLang() {
     var next = currentLang === 'it' ? 'en' : 'it';
     localStorage.setItem('fenice-lang', next); // si salva solo la scelta fatta col clic
+    var u = new URL(location.href); // la scelta vale piu' del link: si toglie solo ?lang
+    if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
     applyLang(next);
   }
   applyLang(currentLang);
@@ -581,5 +584,6 @@
   });
 </script>
 <script src="js/accessibilita.js?v=95aa2e69cc04"></script>
+<script src="js/lingua-link.js?v=627fdb650c31"></script>
 </body>
 </html>
